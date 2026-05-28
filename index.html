@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nexora AI — أتمتة. تحسين. نموّ.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#EC6324;
+    --orange-hover:#d8551b;
+    --orange-soft:#FF8348;
+    --ink:#0A0E14;
+    --ink-2:#11161F;
+    --ink-3:#171D28;
+    --muted:#5b6470;
+    --muted-soft:#8a929c;
+    --silver:#C6CDD8;
+    --card:#EEF1F5;
+    --card-2:#E7EBEF;
+    --white:#ffffff;
+    --hero-bg:#0A0E14;
+    --hero-pill:#1c2230;
+    --hero-pill-border:#2a3142;
+    --star:#EC6324;
+    --page-max:1280px;
+    --radius-pill:999px;
+    --radius-card:24px;
+    --radius-card-lg:32px;
+    --shadow-soft:0 1px 2px rgba(10,14,20,.04), 0 8px 24px rgba(10,14,20,.06);
+    --font-display:'Cairo','Tajawal',system-ui,sans-serif;
+    --font-body:'Cairo','Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-accent:'Aref Ruqaa','Cairo',serif;
+    --font-en:'Sora','Cairo',sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;font-size:16px;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:#fff;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  img,svg,video{display:block;max-width:100%;height:auto;}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:var(--page-max);margin:0 auto;padding:0 20px;}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;}
+
+  /* PROMO BAR */
+  .promo{
+    background:var(--orange);
+    color:#fff;font-weight:700;font-size:13.5px;
+    padding:10px 16px;
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    text-align:center;
+  }
+  .promo .label{display:flex;flex-direction:column;line-height:1.2;}
+  .promo .label b{font-weight:800;font-size:13.5px;}
+  .promo .label span{font-weight:500;opacity:.95;font-size:12px;}
+  .promo .timer{
+    direction:ltr;
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(0,0,0,.22);
+    padding:6px 10px;border-radius:6px;
+    font-variant-numeric:tabular-nums;
+    font-weight:700;font-size:13px;letter-spacing:.04em;
+    font-family:var(--font-en);
+  }
+  .promo .timer .colon{opacity:.55;}
+
+  /* HEADER */
+  .header{background:var(--hero-bg);padding:16px;}
+  .header-inner{
+    background:var(--ink-2);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:var(--radius-pill);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 18px 10px 14px;color:#fff;
+    max-width:var(--page-max);margin:0 auto;
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-en);
+    font-weight:700;letter-spacing:-.01em;font-size:18px;
+    direction:ltr;
+  }
+  .brand-logo{width:28px;height:28px;color:#fff;}
+  .brand-name{display:inline-flex;align-items:baseline;gap:5px;}
+  .brand-name .ai{
+    font-size:11px;font-weight:700;letter-spacing:.14em;
+    color:var(--orange);
+    background:rgba(236,99,36,.12);
+    padding:3px 6px;border-radius:5px;
+    text-transform:uppercase;
+  }
+  .nav-desktop{display:none;gap:28px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.85);}
+  .nav-desktop a{transition:color .2s ease;}
+  .nav-desktop a:hover{color:#fff;}
+  .header-right{display:flex;align-items:center;gap:10px;}
+  .icon-btn{
+    width:40px;height:40px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.06);color:#fff;transition:background .2s ease;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.12);}
+  @media(min-width:900px){ .nav-desktop{display:flex;} }
+
+  /* HERO */
+  .hero{background:var(--hero-bg);color:#fff;padding:24px 16px 36px;position:relative;overflow:hidden;isolation:isolate;}
+  .hero-shader{
+    position:absolute;inset:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;display:block;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:auto 0 0 0;height:60%;
+    background:
+      radial-gradient(60% 50% at 50% 100%, rgba(236,99,36,.18), transparent 70%),
+      radial-gradient(40% 30% at 80% 20%, rgba(236,99,36,.06), transparent 70%);
+    pointer-events:none;z-index:1;
+  }
+  .hero-inner{position:relative;text-align:center;max-width:var(--page-max);margin:0 auto;z-index:2;}
+  .reviews{
+    display:inline-flex;align-items:center;gap:10px;
+    color:#fff;font-size:14.5px;font-weight:600;
+    margin:18px 0 14px;
+    font-family:var(--font-display);
+  }
+  .stars{display:inline-flex;gap:2px;color:var(--star);}
+  .stars svg{width:16px;height:16px;fill:currentColor;}
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(44px,11vw,72px);
+    line-height:1.1;letter-spacing:-.025em;
+    font-weight:800;margin:10px 0 18px;
+  }
+  .hero h1 .accent{
+    color:var(--orange);
+    display:inline-block;
+    font-family:var(--font-accent);
+    font-weight:700;
+    letter-spacing:-.01em;
+    padding:0 .15em;
+  }
+  .hero h1 .stack{display:block;}
+  .hero .sub{
+    color:rgba(255,255,255,.78);font-size:17px;line-height:1.8;
+    max-width:540px;margin:0 auto 26px;font-weight:500;
+  }
+  .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 26px;border-radius:var(--radius-pill);
+    font-weight:700;font-size:15px;font-family:var(--font-display);
+    transition:transform .15s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+    white-space:nowrap;letter-spacing:-.005em;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+  .btn-primary{
+    background:var(--orange);color:#fff;
+    box-shadow:0 8px 24px -8px rgba(236,99,36,.6), 0 2px 4px rgba(236,99,36,.2);
+  }
+  .btn-primary:hover{background:var(--orange-hover);box-shadow:0 12px 32px -8px rgba(236,99,36,.7), 0 2px 6px rgba(236,99,36,.3);}
+  .btn-dark{background:var(--hero-pill);color:#fff;border:1px solid var(--hero-pill-border);}
+  .btn-dark:hover{background:#252c3c;}
+  .btn-ghost{background:var(--card);color:var(--ink);}
+  .btn-ghost:hover{background:var(--card-2);}
+  .btn-block{width:100%;}
+  .play-dot{
+    width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .play-dot svg{width:10px;height:10px;transform:scaleX(-1);}
+
+  .hero-media{
+    margin:8px auto 22px;border-radius:var(--radius-card-lg);overflow:hidden;
+    max-width:520px;aspect-ratio:4/3.4;background:#0c0e11;position:relative;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .hero-media img{width:100%;height:100%;object-fit:cover;}
+  .trust{display:flex;justify-content:center;gap:24px;color:rgba(255,255,255,.75);font-size:13.5px;font-weight:600;margin-top:8px;}
+  .trust span{display:inline-flex;align-items:center;gap:8px;}
+  .trust svg{width:16px;height:16px;opacity:.8;}
+
+  /* SECTIONS */
+  section{padding:56px 0;}
+  .section-title{
+    font-family:var(--font-display);
+    font-size:clamp(28px,5.2vw,44px);font-weight:800;letter-spacing:-.022em;
+    text-align:center;line-height:1.25;margin:0 auto 28px;max-width:760px;
+  }
+  .accent-serif{
+    font-family:var(--font-accent);
+    font-weight:700;
+    color:var(--orange);
+    padding:0 .12em;
+  }
+  .eyebrow-btn{display:flex;justify-content:center;margin-top:14px;}
+
+  /* HOW IT WORKS */
+  .video-card{
+    position:relative;border-radius:var(--radius-card-lg);overflow:hidden;
+    max-width:560px;margin:0 auto 26px;
+    aspect-ratio:16/11;background:#0c0e11;
+    box-shadow:0 25px 50px -20px rgba(10,14,20,.25);
+  }
+  .video-card img{width:100%;height:100%;object-fit:cover;}
+  .video-card .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .play-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(20,22,26,.78);backdrop-filter:blur(10px);
+    color:#fff;font-weight:700;font-size:14.5px;font-family:var(--font-display);
+    padding:12px 18px;border-radius:var(--radius-pill);
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .play-pill .triangle{
+    width:0;height:0;border-style:solid;
+    border-width:6px 9px 6px 0;border-color:transparent #fff transparent transparent;
+    margin-inline-start:2px;
+  }
+  .video-card .caption{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    color:#fff;font-size:13.5px;font-weight:600;
+    background:rgba(0,0,0,.5);padding:6px 12px;border-radius:6px;
+  }
+  .steps{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 auto;}
+  .step{background:var(--card);border-radius:18px;padding:18px;transition:background .2s ease;}
+  .step-head{display:flex;align-items:center;gap:14px;cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--ink);letter-spacing:-.01em;}
+  .step-num{
+    width:32px;height:32px;border-radius:8px;background:var(--orange);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;
+    font-family:var(--font-en);
+    box-shadow:0 4px 12px -4px rgba(236,99,36,.55);
+  }
+  .step-head .chev{margin-inline-start:auto;transition:transform .2s ease;color:var(--ink);opacity:.7;}
+  .step.open .step-head .chev{transform:rotate(180deg);}
+  .step-body{max-height:0;overflow:hidden;transition:max-height .3s ease, margin-top .3s ease;color:var(--muted);font-size:14.5px;line-height:1.85;}
+  .step.open .step-body{max-height:600px;margin-top:14px;}
+  .step-body p{margin:0 0 12px;}
+  .step-body img{border-radius:14px;margin-top:6px;width:100%;}
+
+  /* TESTIMONIALS */
+  .testimonials{padding-top:30px;}
+  .scroller{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:6px 20px 20px;margin:0 -20px;scrollbar-width:none;
+  }
+  .scroller::-webkit-scrollbar{display:none;}
+  .testimonial{
+    flex:0 0 78%;max-width:340px;scroll-snap-align:start;
+    border-radius:var(--radius-card-lg);overflow:hidden;
+    position:relative;aspect-ratio:3/4.2;background:#222;
+    box-shadow:0 18px 38px -22px rgba(0,0,0,.5);
+  }
+  @media(min-width:700px){ .testimonial{flex-basis:42%;} }
+  @media(min-width:1000px){ .testimonial{flex-basis:24%;} }
+  .testimonial img{width:100%;height:100%;object-fit:cover;}
+  .testimonial::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:65%;
+    background:linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.55) 40%, transparent);
+    pointer-events:none;
+  }
+  .testimonial .play-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
+  .play-circle{
+    width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .play-circle .triangle{
+    width:0;height:0;border-style:solid;
+    border-width:8px 12px 8px 0;border-color:transparent var(--ink) transparent transparent;margin-inline-start:3px;
+  }
+  .testimonial .quote{position:absolute;inset-inline-start:18px;inset-inline-end:18px;bottom:18px;color:#fff;z-index:2;}
+  .testimonial .quote p{margin:0 0 12px;font-size:14.5px;line-height:1.7;font-weight:500;}
+  .testimonial .quote .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.85);font-family:var(--font-display);}
+  .testimonial .quote .meta .name{display:flex;flex-direction:column;line-height:1.3;font-weight:700;}
+  .testimonial .quote .meta .role{font-size:11.5px;color:rgba(255,255,255,.6);font-weight:500;}
+  .testimonial .meta .stars svg{width:13px;height:13px;}
+
+  /* PRODUCT CARD */
+  .product-wrap{padding:30px 0 56px;}
+  .product-card{
+    background:var(--card);border-radius:var(--radius-card-lg);overflow:hidden;
+    max-width:560px;margin:0 auto;padding:0 24px 28px;
+  }
+  .product-media{margin:0 -24px 28px;aspect-ratio:1/1;background:#1a1d22;overflow:hidden;position:relative;}
+  .product-media img{width:100%;height:100%;object-fit:cover;}
+  .product-media .badge{
+    position:absolute;top:18px;inset-inline-start:18px;
+    background:var(--orange);color:#fff;
+    font-family:var(--font-display);font-weight:800;font-size:11.5px;letter-spacing:.06em;
+    padding:6px 10px;border-radius:6px;
+    box-shadow:0 4px 14px -2px rgba(236,99,36,.5);
+  }
+  .product-card .reviews-row{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:14px;margin-bottom:6px;font-family:var(--font-display);}
+  .product-card h2{font-family:var(--font-display);font-size:38px;font-weight:800;letter-spacing:-.025em;margin:6px 0 16px;line-height:1.2;}
+  .product-card p{font-size:15.5px;line-height:1.85;color:var(--ink);opacity:.85;margin:0 0 14px;}
+  .product-card ul{margin:0 0 18px;padding-inline-start:22px;color:var(--ink);opacity:.85;font-size:15.5px;line-height:1.95;}
+  .product-card ul li::marker{color:var(--orange);}
+  .product-card .btn-block{margin-top:8px;padding:18px;font-size:16px;}
+
+  /* WHY NEXORA */
+  .why-flow{padding:56px 0;}
+  .features{display:grid;gap:80px;max-width:560px;margin:36px auto 0;}
+  .feature-media{border-radius:var(--radius-card-lg);overflow:hidden;aspect-ratio:1/1;background:#1a1d22;margin-bottom:24px;position:relative;}
+  .feature-media img{width:100%;height:100%;object-fit:cover;}
+  .feature-media .tag{
+    position:absolute;top:18px;inset-inline-start:18px;
+    background:rgba(10,14,20,.78);backdrop-filter:blur(10px);
+    color:#fff;font-family:var(--font-display);font-weight:700;font-size:12.5px;letter-spacing:.04em;
+    padding:6px 12px;border-radius:6px;
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .feature h3{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.022em;margin:0 0 10px;line-height:1.3;}
+  .feature p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.85;}
+
+  /* FAQ */
+  .faq{padding:56px 0;}
+  .faq-title{font-family:var(--font-display);font-size:32px;font-weight:800;letter-spacing:-.025em;max-width:560px;margin:0 auto 24px;line-height:1.25;}
+  .faq-list{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto;}
+  .faq-item{background:var(--card);border-radius:18px;padding:20px 22px;transition:background .2s ease;}
+  .faq-q{display:flex;align-items:center;gap:16px;cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--ink);line-height:1.5;letter-spacing:-.01em;}
+  .faq-q .chev{margin-inline-start:auto;flex-shrink:0;color:var(--ink);opacity:.65;transition:transform .2s ease;}
+  .faq-item.open .faq-q .chev{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease, margin-top .3s ease;color:var(--muted);font-size:14.5px;line-height:1.85;}
+  .faq-item.open .faq-a{max-height:600px;margin-top:14px;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#fff;padding:48px 0 28px;margin-top:40px;position:relative;overflow:hidden;}
+  footer::before{
+    content:"";position:absolute;inset:auto 0 0 0;height:50%;
+    background:radial-gradient(60% 80% at 50% 100%, rgba(236,99,36,.10), transparent 70%);
+    pointer-events:none;
+  }
+  footer .container{position:relative;z-index:1;}
+  .foot-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-en);font-weight:700;font-size:24px;letter-spacing:-.015em;margin-bottom:14px;direction:ltr;}
+  .foot-brand .brand-logo{width:34px;height:34px;}
+  .foot-brand .ai{
+    font-size:12px;font-weight:700;letter-spacing:.14em;
+    color:var(--orange);
+    background:rgba(236,99,36,.14);
+    padding:3px 7px;border-radius:5px;
+    text-transform:uppercase;
+    margin-inline-start:2px;
+  }
+  .foot-tag{color:rgba(255,255,255,.72);font-size:15.5px;line-height:1.85;max-width:520px;margin:0 0 36px;font-weight:500;}
+  .foot-tag em{font-family:var(--font-accent);font-style:normal;color:var(--orange);font-weight:700;display:inline-block;direction:ltr;font-family:var(--font-en);}
+  .foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px;}
+  .foot-col h4{font-family:var(--font-display);font-size:14px;font-weight:800;margin:0 0 16px;color:#fff;letter-spacing:.02em;}
+  .foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;}
+  .foot-col a{color:rgba(255,255,255,.6);font-size:14.5px;transition:color .2s ease;font-weight:500;}
+  .foot-col a:hover{color:#fff;}
+  .foot-contact h4{font-family:var(--font-display);font-size:14px;font-weight:800;margin:0 0 12px;letter-spacing:.02em;}
+  .foot-contact .label{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:4px;font-family:var(--font-display);font-weight:600;}
+  .foot-contact .email{font-size:16px;font-weight:700;color:#fff;font-family:var(--font-en);letter-spacing:-.005em;direction:ltr;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);
+    font-size:13.5px;color:rgba(255,255,255,.55);gap:18px;flex-wrap:wrap;font-weight:500;
+  }
+  .social{display:flex;gap:12px;}
+  .social a{
+    width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .2s ease, transform .2s ease, color .2s ease;
+  }
+  .social a:hover{background:var(--orange);color:#fff;transform:translateY(-2px);}
+  .social a svg{width:18px;height:18px;}
+
+  @media(min-width:780px){
+    .header{padding:18px 24px;}
+    .hero{padding:36px 24px 56px;}
+    section{padding:80px 0;}
+    .container{padding:0 32px;}
+    .product-card{padding:0 36px 36px;}
+    .product-media{margin:0 -36px 32px;}
+    .foot-cols{grid-template-columns:1fr 1fr 1fr;}
+    footer{padding:64px 0 32px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo">
+  <div class="label">
+    <b>حجوزات الربع الثاني تقفل</b>
+    <span>بقي 3 مقاعد هذا الربع</span>
+  </div>
+  <div class="timer" id="timer">
+    <span id="hh">08</span><span class="colon">:</span>
+    <span id="mm">28</span><span class="colon">:</span>
+    <span id="ss">34</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#C6CDD8"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#logo-grad)" d="M4 28 L4 4 L9.5 4 L22.5 19 L22.5 4 L28 4 L28 28 L22.5 28 L9.5 13 L9.5 28 Z"/>
+        <path fill="#EC6324" d="M22 2 L30 2 L30 4.5 L25 4.5 Z"/>
+      </svg>
+      <span class="brand-name">Nexora<span class="ai">AI</span></span>
+    </a>
+    <nav class="nav-desktop">
+      <a href="#how">الخدمات</a>
+      <a href="#how">الطريقة</a>
+      <a href="#cases">الأعمال</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="القائمة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-shader" class="hero-shader" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="reviews">
+      <span class="stars" aria-label="5 نجوم">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </span>
+      <span>موثوق من <span class="ltr">+40</span> فريق</span>
+    </div>
+
+    <h1>
+      <span class="stack">أتمتة. تحسين.</span>
+      <span class="accent">نموّ.</span>
+    </h1>
+    <p class="sub">نبني أنظمة AI agents وأتمتة مخصّصة تشغّل أعمالك وأنت نايم. بدون قوالب جاهزة. بدون كلام فاضي. منظومة جاهزة في 14 يوم.</p>
+
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">احجز مكالمة استراتيجية</a>
+      <a href="#" class="btn btn-dark">
+        <span class="play-dot">
+          <svg viewBox="0 0 10 10"><path fill="currentColor" d="M2 1l7 4-7 4z"/></svg>
+        </span>
+        شاهد طريقتنا
+      </a>
+    </div>
+
+    <div class="hero-media">
+      <img src="https://placehold.co/640x800/0c1018/EC6324?text=Nexora+AI+Console&font=raleway" alt="لوحة تحكم Nexora AI" />
+    </div>
+
+    <div class="trust">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        متوافق مع <span class="ltr">SOC 2</span>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        تسليم في 14 يوم
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <h2 class="section-title">كيف <span class="accent-serif">نبني</span> منظومتك الذكية</h2>
+
+    <div class="video-card">
+      <img src="https://placehold.co/720x500/0c1018/C6CDD8?text=Nexora+in+90s&font=raleway" alt="فيديو تعريفي" />
+      <div class="play-overlay">
+        <span class="play-pill"><span class="triangle"></span><span class="ltr">Nexora</span> في 90 ثانية</span>
+      </div>
+      <span class="caption">شاهد عملية نشر حقيقية، من البداية للنهاية.</span>
+    </div>
+
+    <div class="steps">
+      <div class="step open">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          مكالمة استكشافية
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-body">
+          <p>مكالمة 30 دقيقة نراجع فيها كل اختناقات عملك — المبيعات، الدعم، العمليات، التشغيل — ونحدد بدقّة وين الذكاء الاصطناعي يفرق.</p>
+          <p>تطلع من المكالمة بمخطط واضح لأهم العمليات اللي تستحق الأتمتة، حتى لو ما اشتغلت معانا.</p>
+          <img src="https://placehold.co/640x340/0c1018/EC6324?text=Discovery+Blueprint&font=raleway" alt="مخطط استكشافي">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          مخطط مخصّص
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-body">
+          <p>نصمّم منظومة AI متكاملة لورك فلوهاتك — agents وموديلات وتكاملات وضوابط — مع مقاييس نجاح محدّدة من البداية.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          البناء والإطلاق
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-body">
+          <p>ننشر أول منظومة في 14 يوم. بناء كامل، تكاملات، اختبارات، وإطلاق — فريقك مدرَّب، منظومتك شغّالة.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          التحسين والتوسّع
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="step-body">
+          <p>مراجعات أداء شهرية، تحديثات للموديلات، وإضافة workflows جديدة. الـ AI حقك يصير أذكى كل شهر — نتعامل معاه كـ infrastructure مو مشروع لمرّة وحدة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="cases">
+  <div class="container">
+    <h2 class="section-title">موثوق من أصحاب الأعمال<br>اللي ما <span class="accent-serif">يقدرون</span> ينتظرون</h2>
+  </div>
+  <div class="scroller">
+    <div class="testimonial">
+      <img src="https://placehold.co/420x560/1a2030/EC6324?text=Yusuf+R.&font=raleway" alt="شهادة يوسف">
+      <span class="play-overlay"><span class="play-circle"><span class="triangle"></span></span></span>
+      <div class="quote">
+        <p>«Nexora عوّضت فريق عمليات كامل في الـ inbound حقنا. وقت الرد نزل من 6 ساعات لـ 90 ثانية. صرنا أخيراً ننام مرتاحين.»</p>
+        <div class="meta">
+          <span class="name">يوسف ر.<span class="role">الرئيس التنفيذي، LogiPath</span></span>
+          <span class="stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <img src="https://placehold.co/420x560/15192a/EC6324?text=Layla+M.&font=raleway" alt="شهادة ليلى">
+      <span class="play-overlay"><span class="play-circle"><span class="triangle"></span></span></span>
+      <div class="quote">
+        <p>«دخلت متشكّكة. شحنوا أول agent في 12 يوم وقفل 38% أكثر demos من فريق الـ SDR حقي. الأرقام ما تكذب.»</p>
+        <div class="meta">
+          <span class="name">ليلى م.<span class="role">رئيسة GTM، Arta</span></span>
+          <span class="stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <img src="https://placehold.co/420x560/1c1f2e/EC6324?text=Khalid+B.&font=raleway" alt="شهادة خالد">
+      <span class="play-overlay"><span class="play-circle"><span class="triangle"></span></span></span>
+      <div class="quote">
+        <p>«كنا غرقانين في تذاكر الدعم. Nexora نشروا منظومة تحلّ 71% منها لحالها. ROI صافي من الأسبوع الأول.»</p>
+        <div class="meta">
+          <span class="name">خالد ب.<span class="role">مدير العمليات، Stride</span></span>
+          <span class="stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CASE -->
+<section class="product-wrap">
+  <div class="container">
+    <div class="product-card">
+      <div class="product-media">
+        <span class="badge">الأبرز</span>
+        <img src="https://placehold.co/640x640/0c1018/EC6324?text=AI+Operations+Suite&font=raleway" alt="منظومة العمليات الذكية">
+      </div>
+      <div class="reviews-row">
+        <span class="stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <span><span class="ltr">+40</span> عملية نشر</span>
+      </div>
+      <h2>منظومة العمليات الذكية</h2>
+      <p>أغلب الوكالات تبيعك chatbot وتسمّيه ذكاء اصطناعي. يتجاهلون إن الأتمتة الحقيقية تعيش في الجزء الممل من عملك — فلترة الإيميلات، إدخال البيانات، توجيه العملاء، التقارير.</p>
+      <ul>
+        <li>فريقك يحترق.</li>
+        <li>التوظيف ما يتوسّع.</li>
+        <li>النمو يقف.</li>
+      </ul>
+      <p>Nexora موجودة لأن العمليات مو مشكلة كتابة. مشكلة أنظمة.</p>
+      <a href="#" class="btn btn-primary btn-block">اطلب التسعيرة</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NEXORA -->
+<section class="why-flow">
+  <div class="container">
+    <h2 class="section-title">ليش <span class="ltr">Nexora</span> أفضل من <span class="accent-serif">الوكالات</span></h2>
+    <div class="eyebrow-btn">
+      <a href="#" class="btn btn-ghost">شاهد خدماتنا</a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-media">
+          <span class="tag">مخصّص</span>
+          <img src="https://placehold.co/640x480/0c1018/EC6324?text=Custom-built&font=raleway" alt="مخصّص بالكامل">
+        </div>
+        <h3>مخصّص بالكامل. بدون قوالب.</h3>
+        <p>كل منظومة مصمَّمة حول workflows الخاصة فيك، مو مسحوبة من marketplace. عملك فريد — منظومتك الذكية لازم تكون فريدة كمان.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media">
+          <span class="tag">سرعة</span>
+          <img src="https://placehold.co/640x480/0c1018/EC6324?text=Shipped+in+days&font=raleway" alt="جاهز في أيام">
+        </div>
+        <h3>جاهز في أيام. مو في شهور.</h3>
+        <p>Production-ready في 14 يوم، مو 14 أسبوع. نتحرّك بسرعة startup لأن كل أسبوع بدون أتمتة هو إيرادات تتركها على الطاولة.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media">
+          <span class="tag"><span class="ltr">ROI</span> مقاس</span>
+          <img src="https://placehold.co/640x480/0c1018/EC6324?text=Tracked+ROI&font=raleway" alt="ROI مقاس">
+        </div>
+        <h3><span class="ltr">ROI</span> مقاس. كل مؤشر.</h3>
+        <p>Dashboards حقيقية بالأرقام اللي تهم — ساعات موفَّرة، تذاكر محلولة، إيرادات مرفوعة. إذا ما قدرنا نثبت الزيادة، ما تدفع.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="faq-title">أسئلة شائعة</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">كيف تشتغل <span class="ltr">Nexora</span> فعلياً؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>تحجز مكالمة استكشافية، نراجع عملياتك ونقترح مخطط مخصّص، بعدها نبني وننشر أول منظومة في 14 يوم. بعد الإطلاق، تستمر معانا على retainer للتحسين وإضافة workflows جديدة.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">إيش الفرق بين <span class="ltr">Nexora</span> ووكالة <span class="ltr">AI</span> عادية؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>أغلب الوكالات تبيعك chatbot جاهز وتختفي. إحنا نبني منظومات مخصّصة متكاملة مع stack حقك، ندرّب فريقك، نقيس ROI، ونبقى مسؤولين عن النتائج — مو بس عن التسليم.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">إيش الأدوات والموديلات اللي تستخدمونها؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>إحنا model-agnostic. نستخدم Claude وGPT وموديلات open-source ومنصات orchestration مثل n8n وZapier وكود مخصّص — مختارة حسب المشكلة والميزانية ومتطلبات الخصوصية.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">تتعاملون مع <span class="ltr">compliance</span> وخصوصية البيانات؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>أكيد. بنية تحتية متوافقة مع SOC 2، عقود NDA قياسية، وdata flows جاهزة لـ GDPR. نقدر ننشر كامل على on-prem أو في cloud خاص فيك لو متطلبات data residency تحتم ذلك.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">إيش يصير لو الـ <span class="ltr">AI</span> غلط في <span class="ltr">production</span>؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>كل منظومة Nexora تجي مع human-in-the-loop checkpoints وقواعد escalation وlogging كامل. الأخطاء تتلقَّط، تتراجع، وتستخدم لتحسين الموديل — ما تنطلق لعملائك بصمت.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">هذا مخصّص للفرق التقنية فقط؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>أبداً. نشتغل مع مؤسّسين وقادة عمليات يعرفون عملهم زين بس ما يبون يتعلّمون prompt-engineering. إحنا نتعامل مع الطبقة التقنية، وفريقك يركّز على العمل.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">إيش يصير لو <span class="ltr">workflows</span> تغيّرت بعد الإطلاق؟<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="faq-a"><p>هذا بالضبط ليش الـ retainer موجود. مراجعات شهرية، تحديثات للموديل، وإضافة workflows جديدة كلّها مشمولة. الـ AI حقك يتطوّر مع عملك — مو ضدّه.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-brand">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-grad-foot" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#C6CDD8"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#logo-grad-foot)" d="M4 28 L4 4 L9.5 4 L22.5 19 L22.5 4 L28 4 L28 28 L22.5 28 L9.5 13 L9.5 28 Z"/>
+        <path fill="#EC6324" d="M22 2 L30 2 L30 4.5 L25 4.5 Z"/>
+      </svg>
+      Nexora<span class="ai">AI</span>
+    </div>
+    <p class="foot-tag">أنظمة AI agents وأتمتة مخصّصة تشغّل أعمالك وأنت نايم. <em>Automate. Optimize. Grow.</em></p>
+
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4><span class="ltr">Nexora</span></h4>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#">الخدمات</a></li>
+          <li><a href="#">دراسات الحالة</a></li>
+          <li><a href="#">الطريقة</a></li>
+          <li><a href="#">التواصل</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>الشركة</h4>
+        <ul>
+          <li><a href="#">سياسة الخصوصية</a></li>
+          <li><a href="#">الشروط والأحكام</a></li>
+          <li><a href="#">الأمان</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-contact">
+        <h4>تواصل معنا</h4>
+        <div class="label">البريد الإلكتروني</div>
+        <div class="email">hello@nexora.ai</div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 <span class="ltr">Nexora AI</span>. جميع الحقوق محفوظة</span>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+        <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.51 2.51 0 00-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42A2.51 2.51 0 002.42 7.19 26.27 26.27 0 002 12a26.27 26.27 0 00.42 4.81 2.51 2.51 0 001.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.51 2.51 0 001.77-1.77A26.27 26.27 0 0022 12a26.27 26.27 0 00-.42-4.81zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* HERO SHADER BACKGROUND (WebGL) */
+  (function initHeroShader(){
+    const canvas = document.getElementById('hero-shader');
+    if(!canvas) return;
+    const gl = canvas.getContext('webgl', {antialias:true, premultipliedAlpha:false});
+    if(!gl){ console.warn('WebGL not supported — hero shader disabled.'); return; }
+
+    const vsSource = `
+      attribute vec4 aVertexPosition;
+      void main(){ gl_Position = aVertexPosition; }
+    `;
+
+    const fsSource = `
+      precision highp float;
+      uniform vec2 iResolution;
+      uniform float iTime;
+
+      const float overallSpeed = 0.2;
+      const float gridSmoothWidth = 0.015;
+      const float axisWidth = 0.05;
+      const float majorLineWidth = 0.025;
+      const float minorLineWidth = 0.0125;
+      const float majorLineFrequency = 5.0;
+      const float minorLineFrequency = 1.0;
+      const vec4 gridColor = vec4(0.5);
+      const float scale = 5.0;
+      const vec4 lineColor = vec4(0.4, 0.2, 0.8, 1.0);
+      const float minLineWidth = 0.01;
+      const float maxLineWidth = 0.2;
+      const float lineSpeed = 1.0 * overallSpeed;
+      const float lineAmplitude = 1.0;
+      const float lineFrequency = 0.2;
+      const float warpSpeed = 0.2 * overallSpeed;
+      const float warpFrequency = 0.5;
+      const float warpAmplitude = 1.0;
+      const float offsetFrequency = 0.5;
+      const float offsetSpeed = 1.33 * overallSpeed;
+      const float minOffsetSpread = 0.6;
+      const float maxOffsetSpread = 2.0;
+      const int linesPerGroup = 16;
+
+      #define drawCircle(pos, radius, coord) smoothstep(radius + gridSmoothWidth, radius, length(coord - (pos)))
+      #define drawSmoothLine(pos, halfWidth, t) smoothstep(halfWidth, 0.0, abs(pos - (t)))
+      #define drawCrispLine(pos, halfWidth, t) smoothstep(halfWidth + gridSmoothWidth, halfWidth, abs(pos - (t)))
+      #define drawPeriodicLine(freq, width, t) drawCrispLine(freq / 2.0, width, abs(mod(t, freq) - (freq) / 2.0))
+
+      float drawGridLines(float axis){
+        return drawCrispLine(0.0, axisWidth, axis)
+             + drawPeriodicLine(majorLineFrequency, majorLineWidth, axis)
+             + drawPeriodicLine(minorLineFrequency, minorLineWidth, axis);
+      }
+
+      float drawGrid(vec2 space){
+        return min(1.0, drawGridLines(space.x) + drawGridLines(space.y));
+      }
+
+      float random(float t){
+        return (cos(t) + cos(t * 1.3 + 1.3) + cos(t * 1.4 + 1.4)) / 3.0;
+      }
+
+      float getPlasmaY(float x, float horizontalFade, float offset){
+        return random(x * lineFrequency + iTime * lineSpeed) * horizontalFade * lineAmplitude + offset;
+      }
+
+      void main(){
+        vec2 fragCoord = gl_FragCoord.xy;
+        vec4 fragColor;
+        vec2 uv = fragCoord.xy / iResolution.xy;
+        vec2 space = (fragCoord - iResolution.xy / 2.0) / iResolution.x * 2.0 * scale;
+
+        float horizontalFade = 1.0 - (cos(uv.x * 6.28) * 0.5 + 0.5);
+        float verticalFade = 1.0 - (cos(uv.y * 6.28) * 0.5 + 0.5);
+
+        space.y += random(space.x * warpFrequency + iTime * warpSpeed) * warpAmplitude * (0.5 + horizontalFade);
+        space.x += random(space.y * warpFrequency + iTime * warpSpeed + 2.0) * warpAmplitude * horizontalFade;
+
+        vec4 lines = vec4(0.0);
+        vec4 bgColor1 = vec4(0.1, 0.1, 0.3, 1.0);
+        vec4 bgColor2 = vec4(0.3, 0.1, 0.5, 1.0);
+
+        for(int l = 0; l < linesPerGroup; l++){
+          float normalizedLineIndex = float(l) / float(linesPerGroup);
+          float offsetTime = iTime * offsetSpeed;
+          float offsetPosition = float(l) + space.x * offsetFrequency;
+          float rand = random(offsetPosition + offsetTime) * 0.5 + 0.5;
+          float halfWidth = mix(minLineWidth, maxLineWidth, rand * horizontalFade) / 2.0;
+          float offset = random(offsetPosition + offsetTime * (1.0 + normalizedLineIndex)) * mix(minOffsetSpread, maxOffsetSpread, horizontalFade);
+          float linePosition = getPlasmaY(space.x, horizontalFade, offset);
+          float line = drawSmoothLine(linePosition, halfWidth, space.y) / 2.0 + drawCrispLine(linePosition, halfWidth * 0.15, space.y);
+
+          float circleX = mod(float(l) + iTime * lineSpeed, 25.0) - 12.0;
+          vec2 circlePosition = vec2(circleX, getPlasmaY(circleX, horizontalFade, offset));
+          float circle = drawCircle(circlePosition, 0.01, space) * 4.0;
+
+          line = line + circle;
+          lines += line * lineColor * rand;
+        }
+
+        fragColor = mix(bgColor1, bgColor2, uv.x);
+        fragColor *= verticalFade;
+        fragColor.a = 1.0;
+        fragColor += lines;
+
+        gl_FragColor = fragColor;
+      }
+    `;
+
+    function loadShader(type, source){
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, source);
+      gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+        console.error('Shader compile error:', gl.getShaderInfoLog(sh));
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = loadShader(gl.VERTEX_SHADER, vsSource);
+    const fs = loadShader(gl.FRAGMENT_SHADER, fsSource);
+    if(!vs || !fs) return;
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program, gl.LINK_STATUS)){
+      console.error('Program link error:', gl.getProgramInfoLog(program));
+      return;
+    }
+
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+    const aVertexPosition = gl.getAttribLocation(program, 'aVertexPosition');
+    const uResolution = gl.getUniformLocation(program, 'iResolution');
+    const uTime = gl.getUniformLocation(program, 'iTime');
+
+    const hero = canvas.parentElement;
+    function resize(){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = hero.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width * dpr));
+      const h = Math.max(1, Math.floor(rect.height * dpr));
+      if(canvas.width !== w || canvas.height !== h){
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+    }
+    window.addEventListener('resize', resize);
+    if('ResizeObserver' in window){
+      new ResizeObserver(resize).observe(hero);
+    }
+    resize();
+
+    const start = performance.now();
+    function render(){
+      resize();
+      const t = (performance.now() - start) / 1000;
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(program);
+      gl.uniform2f(uResolution, canvas.width, canvas.height);
+      gl.uniform1f(uTime, t);
+      gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+      gl.vertexAttribPointer(aVertexPosition, 2, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aVertexPosition);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+  })();
+
+  const $ = id => document.getElementById(id);
+  let total = 8*3600 + 28*60 + 34;
+  setInterval(() => {
+    total = Math.max(0, total - 1);
+    const h = Math.floor(total/3600), m = Math.floor((total%3600)/60), s = total%60;
+    $('hh').textContent = String(h).padStart(2,'0');
+    $('mm').textContent = String(m).padStart(2,'0');
+    $('ss').textContent = String(s).padStart(2,'0');
+  }, 1000);
+
+  document.querySelectorAll('.step-head, .faq-q').forEach(el => {
+    el.addEventListener('click', () => el.parentElement.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
